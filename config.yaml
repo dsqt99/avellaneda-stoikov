@@ -1,0 +1,22 @@
+# Binance API Configuration
+exchange:
+  testnet: true # Set to false for live trading
+  api_key: "dUGu1MIAiyL4vuy43sqvdmLv5CgidnxQHch2lmpItEjz27qI5s3S1lwzPZZprhP3"
+  api_secret: "ZaZUnj9Jngges8Fz7jiG3KN9YCYJXH3OureFJq90751ilZa3oUYoOYPoN9yciw7e"
+  symbol: "BTCUSDC" # Trading pair
+
+# Strategy Parameters (Avellaneda-Stoikov)
+strategy:
+  gamma: 0.1     # Risk aversion parameter
+  sigma: 2       # Volatility (can be fixed or dynamic later)
+  k: 1.5         # Order book liquidity parameter
+  T: 1.0         # Time horizon (1.0 = 1 day if normalized, or use infinite horizon logic)
+  dt: 0.005      # Time step (simulation parameter, used for scaling)
+  
+  # Inventory Management
+  max_inventory: 0.01  # Maximum position size in base asset (e.g., BTC)
+  min_inventory: -0.01 # Minimum position size (for futures) or 0 for spot
+  
+  # Execution
+  order_amount: 0.001  # Size of each order
+  refresh_interval: 1.0 # Seconds between spread updates
